@@ -1,0 +1,16 @@
+.store-downloads {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+@media (max-width: 600px) {
+  .store-downloads > a {
+    width: auto;
+    padding-inline: 14px;
+    gap: 6px;
+  }
+}
