@@ -1,0 +1,1 @@
+allow:com.evolvegames.udangtangsushi:36
