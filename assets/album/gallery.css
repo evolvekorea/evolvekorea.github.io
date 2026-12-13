@@ -1,0 +1,38 @@
+/* Shared gallery, independent of each game's hero theme. */
+.ek-album,dialog.ek-view{font:500 16px/1.45 EK,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em}
+.ek-album{--space:18px;--cols:4;--tone:#2059f4;--back:#f2f6fd;--edge:#dfe8f6;--tile:#fff;--text:#152542;box-sizing:border-box;max-width:1184px;width:90%;margin:36px auto 68px;padding:clamp(22px,3vw,42px);border-radius:28px;background:var(--back);color:var(--text);text-align:left}
+.ek-album.wide{--cols:2}
+:is(.pp-universe,.zd-world) .ek-album{--back:#ffffff0d;--tile:#ffffff0f;--text:#fff;--edge:#ffffff33;--tone:#a8dfff}
+.ek-album .ek-album-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.ek-album-top>div:first-child>span{font-size:12px;font-weight:750;letter-spacing:.13em;color:var(--tone)}
+.ek-album .ek-album-top h2{margin:6px 0 0;color:inherit;font:760 clamp(24px,2.25vw,34px)/1.27 EK,sans-serif;letter-spacing:-.04em;word-break:keep-all}
+.ek-pager:not([hidden]),.ek-view-nav{display:flex;align-items:center;gap:8px}
+.ek-pager[hidden]{display:none}
+.ek-album .ek-pager button,dialog.ek-view .ek-view-nav button{display:grid;place-items:center;padding:0;width:42px;height:42px;background:var(--tile,#f2f5fc);color:inherit;border:1px solid var(--edge,#dfe8f6);border-radius:50%;cursor:pointer}
+.ek-pager button:disabled{opacity:.4;cursor:default}
+.ek-album .ek-pager button:enabled:hover,dialog.ek-view .ek-view-nav button:hover{color:white;background:#2059f4}
+.ek-album .ek-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--cols) - 1) * var(--space)) / var(--cols));gap:var(--space);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;padding:5px 4px 12px;margin:0 -4px;scroll-padding-inline:4px}
+.ek-album button.ek-shot{width:100%;height:auto;display:flex;flex-direction:column;align-items:stretch;gap:12px;border:0;border-radius:14px;background:transparent;cursor:zoom-in;position:relative;overflow:visible;color:inherit;font:600 15px/1.42 EK,sans-serif;letter-spacing:-.025em;padding:0;scroll-snap-align:start;text-align:left;min-width:0;word-break:keep-all;transition:transform .2s}
+.ek-album button.ek-shot:hover{transform:translateY(-3px)}
+.ek-album button.ek-shot img{flex:none;display:block;width:100%;height:auto;aspect-ratio:9/19;object-fit:contain;border-radius:14px;background:var(--tile);box-shadow:0 1px 3px #15284d12,0 0 0 1px var(--edge)}
+.ek-album.wide button.ek-shot img{aspect-ratio:16/9}
+.ek-album button.ek-shot span{width:auto;height:auto;display:block;position:static;font:inherit;background:none;color:inherit;text-align:left;white-space:normal;padding:0 2px}
+body:has(dialog.ek-view[open]){overflow:hidden}
+body dialog.lightbox.ek-view{box-sizing:border-box;width:fit-content;max-width:96vw;max-height:96dvh;margin:auto;padding:12px;border:0;border-radius:20px;background:#fff;color:#142139;box-shadow:0 22px 70px #0004;overflow:auto;text-align:center}
+dialog.ek-view::backdrop{background:#071332db}
+body dialog.lightbox.ek-view img{display:block;width:auto;height:auto;margin:auto;max-width:min(88vw,1350px);max-height:calc(95vh - 134px);max-height:calc(95dvh - 134px);border-radius:12px;object-fit:contain;touch-action:pan-y pinch-zoom}
+body dialog.lightbox.ek-view p{color:inherit;margin:10px auto 8px;padding:0;max-width:min(84vw,660px);font:600 15px/1.4 EK,sans-serif;text-align:center}
+body dialog.lightbox.ek-view button.lightbox-close{position:fixed;inset:14px 14px auto auto;display:grid;place-items:center;width:42px;height:42px;line-height:1;font-size:26px;border:1px solid #ffffff42;border-radius:50%;color:white;background:#132342da;cursor:pointer;padding:0;z-index:2}
+.ek-view-nav{justify-content:center;gap:16px;font-size:15px;font-variant-numeric:tabular-nums}
+dialog.ek-view .ek-view-nav button{font:500 28px/1 Arial,sans-serif}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){.ek-track{scroll-behavior:smooth}}
+@media(max-width:960px){.ek-album:not(.wide){--cols:3}}
+@media(max-width:680px){
+ .ek-album,.ek-album:not(.wide){--space:14px;--cols:1.52;padding:22px 18px;margin:18px auto 36px;border-radius:21px}
+ .ek-album.wide{--cols:1.1}
+ .ek-album .ek-album-top{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:12px}
+ .ek-album .ek-album-top h2{font-size:22px}
+ .ek-album button.ek-shot{gap:8px;font-size:14px}
+ body dialog.lightbox.ek-view button.lightbox-close{right:9px;top:9px}
+}
+@media(max-height:490px){body dialog.lightbox.ek-view p{margin:4px auto}body dialog.lightbox.ek-view img{max-height:calc(95dvh - 98px)}}
