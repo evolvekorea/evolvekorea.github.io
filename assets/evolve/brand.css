@@ -95,6 +95,11 @@ body.ek-site{margin:0;color:var(--ink);font:16px/1.55 var(--ek-font);letter-spac
 .ek-web img{width:100%;aspect-ratio:2;object-fit:cover}
 .ek-end{gap:26px;flex-wrap:wrap}
 .ek-end .ek-actions{margin:0}
+.ek-end .eyebrow{margin:0 0 10px;letter-spacing:0}
+.ek-support-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}
+.ek-support-links a{font-size:15px;font-weight:600;color:#1d51ca;text-decoration:underline;text-underline-offset:4px}
+.ek-support-game{display:flex;align-items:center;gap:18px}
+.ek-support-game img{width:clamp(56px,7vw,96px);border-radius:22%;flex:none}
 .ek-block{padding:34px;background:#f6f9ff;border-color:#ebeff8;box-shadow:none}
 .ek-block b{margin-bottom:30px;color:var(--blue)}
 .ek-help,.ek-intro{display:grid;grid-template-columns:1fr 1.6fr;gap:42px}
